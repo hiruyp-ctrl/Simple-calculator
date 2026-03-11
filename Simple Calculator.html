@@ -1,0 +1,98 @@
+<html>
+<head>
+<title>  </title>
+<style type="text/css">
+body {
+         background-color:cyan;
+         color:#333;
+         font-family:Arial, sans-serif;
+         text-align:center;
+         padding:50px;}
+.container {
+         background-color:white;
+         max-width:400px;
+         margin:0 auto;
+         padding:20px;
+         border-radius:15px;
+         box-shadow: 0px 4px 10px rgba(0,0,0,0.2)
+}    
+input {
+         width:80%;
+         padding:10px;
+         margin:10px 0;
+         border: 1px solod #333;
+         border-radius:15px;}
+button{
+         background-color:lime;
+         color:black;
+         border:none;
+         border-radius:5px;
+         cursor:pointer;
+         font-weight:bold;}
+button:hover {
+background-color:green; color: white;}
+#result-box{
+         margin-top:20;
+         font-size: 1.2em;
+         color:red;
+}
+
+</style>
+
+</head>
+<h1>Weelcome To my  Portal</h1>
+<p> Hiruy Learning Codding,Empowering The next Generation.</p>
+<div class="container">
+<h3>Simple Math Calculator</h3>
+<input type="number" id="num1" placeholder="First Number"><br>
+<input type="number" id="num2" placeholder="Second Number"><br>
+<button onclick="calculate(+)">Add</button>
+<button onclick="calculate('-')">Substraction</button>
+<button onclick="calculate('*')">Multiplication</button>
+<button onclick="calculate('/')">Division</button>
+<div id="result-box">Result : <span id="result">0</span>
+</div>
+</div>
+<div style="font-size: 24px; font-weight: bold; color: blue; margin: 10px;">
+    Time፡ <span id="clock">00:00:00</span>
+</div>
+
+<script type="text/javascript">
+
+function calculate(operator) {
+  let n1 = Number(document.getElementById("num1").value);
+  let n2 = Number(document.getElementById("num2").value);
+  let res = 0;
+
+  if (operator === '+') res = n1 + n2;
+  else if (operator === '-') res = n1 - n2;
+  else if (operator === '*') res = n1 * n2;
+  else if (operator === '/') {
+    res = n2 !== 0 ? n1 / n2 : "Error!";
+  }
+
+  document.getElementById("result").innerText = res;
+}
+function updateClock() {
+    let now = new Date(); // የአሁኑን ሰዓት ይወስዳል
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+
+    // ሰዓቱ፣ ደቂቃውና ሰከንዱ ከ 10 በታች ከሆኑ ከፊት ለፊት "0" እንዲጨምር
+    hours = hours < 10 ? "0" + hours : hours;
+    minutes = minutes < 10 ? "0" + minutes : minutes;
+    seconds = seconds < 10 ? "0" + seconds : seconds;
+
+    let timeString = hours + ":" + minutes + ":" + seconds;
+    
+    // በገጹ ላይ 'clock' የሚል ID ባለው ቦታ ላይ ሰዓቱን ያሳያል
+    document.getElementById('clock').innerText = timeString;
+}
+
+// በየሰከንዱ እንዲሠራ ማድረግ
+setInterval(updateClock, 1000);
+
+</script>
+</body>
+</html>
